@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>말레이시아 스타벅스 → CHAGEE 전환과 경제·경영·취업난 심층 분석</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/compare.css">
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <nav id="filter-bar" class="filter-bar" aria-label="Language, view mode and section filter"></nav>
+
+  <main id="report-root" class="report-grid">
+    <section id="sec-compare" class="compare-panel is-hidden" aria-label="4-language translation comparison"></section>
+    <header id="sec-hero" class="col-full" data-topic="overview"></header>
+    <section id="sec-factcheck" class="col-full sec" data-topic="factcheck"></section>
+    <section id="sec-financials" class="col-full sec sec-rule" data-topic="market"></section>
+    <section id="sec-timeline" class="col-full sec sec-rule" data-topic="macro"></section>
+    <section id="sec-labour" class="full-bleed-band sec" data-topic="labour"></section>
+    <section id="sec-roadmap" class="col-full sec" data-topic="roadmap"></section>
+    <section id="sec-quote" class="col-indent sec" data-topic="roadmap"></section>
+    <section id="sec-sources" class="col-wide sec sec-rule" data-topic="sources"></section>
+  </main>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <script>
+    window.ChageeApp = {
+      assetBase: '',
+      i18n: { ko: {}, zh: {}, en: {}, ja: {} },
+      components: {},
+      state: {
+        lang: 'ko',
+        viewMode: 'report',
+        topic: 'all',
+        chartMode: 'annual',
+        chainFilter: 'all',
+        compareLangs: ['ko', 'zh', 'en', 'ja'],
+        compareQuery: ''
+      }
+    };
+  </script>
+
+  <!-- 4-Language Modular Data (KO / ZH / EN / JA) -->
+  <script src="js/i18n/ko/core.js"></script>
+  <script src="js/i18n/ko/market.js"></script>
+  <script src="js/i18n/ko/impact.js"></script>
+  <script src="js/i18n/zh/core.js"></script>
+  <script src="js/i18n/zh/market.js"></script>
+  <script src="js/i18n/zh/impact.js"></script>
+  <script src="js/i18n/en/core.js"></script>
+  <script src="js/i18n/en/market.js"></script>
+  <script src="js/i18n/en/impact.js"></script>
+  <script src="js/i18n/ja/core.js"></script>
+  <script src="js/i18n/ja/market.js"></script>
+  <script src="js/i18n/ja/impact.js"></script>
+
+  <!-- Modular UI, Translation Inspector & Visualization Components -->
+  <script src="js/components/filterBar.js"></script>
+  <script src="js/components/translationCompare.js"></script>
+  <script src="js/components/heroAndKpi.js"></script>
+  <script src="js/components/factCheck.js"></script>
+  <script src="js/components/bfoodChart.js"></script>
+  <script src="js/components/marketChart.js"></script>
+  <script src="js/components/timelineAndMacro.js"></script>
+  <script src="js/components/labourBand.js"></script>
+  <script src="js/components/roadmapAndSources.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

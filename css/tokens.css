@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Design Tokens · Palette, Typography & Spacing System
+   ========================================================================== */
+:root {
+  /* Core Editorial Palette: Mineral Sage Mist + Deep Forest + Warm Amber */
+  --paper: #EEF3F1;
+  --surface: #F7FAF9;
+  --surface-elev: #FFFFFF;
+  --ink: #0F1D19;
+  --ink2: #243630;
+  --mute: #4A5F58;
+  --hair: #C5D3CE;
+  --hair-soft: #DAE4E0;
+
+  /* Accent Tokens */
+  --accent: #145348;
+  --accent-text: #0E3D34;
+  --accent-soft: #DCEBE7;
+  --accent-2: #B8791E;
+  --accent-2-text: #7A4B08;
+  --accent-2-soft: #F6EAD7;
+  --legacy: #637871;
+
+  /* Full-Bleed Dark Band Tokens */
+  --band-bg: #0F2D27;
+  --band-card: #163B33;
+  --band-ink: #F4F8F6;
+  --band-mute: #C8D9D3;
+  --band-hair: #2A4F47;
+  --band-accent: #E8B056;
+
+  /* Typography Stacks */
+  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif KR', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+
+  /* Layout Metrics */
+  --pad-x: clamp(20px, 8.5vw, 112px);
+  --radius-img: 32px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(15, 29, 25, 0.06);
+  --shadow-bar: 0 6px 24px rgba(15, 29, 25, 0.08);
+}
+
+/* Language-Specific Font Adaptation */
+html[lang="zh"] {
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+}
+html[lang="ja"] {
+  --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif JP', Georgia, serif;
+}
+html[lang="en"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --font-serif: Georgia, 'Noto Serif KR', serif;
+}
+
+/* Base Reset & Typography */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.72;
+  padding: 0 var(--pad-x) 88px;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+html[lang="zh"] body, html[lang="ja"] body, html[lang="en"] body { word-break: normal; }
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+h1 { font-size: clamp(30px, 3.9vw, 52px); line-height: 1.2; letter-spacing: -0.025em; }
+h2 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.28; letter-spacing: -0.02em; }
+h3 {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--accent-text);
+  margin: 34px 0 14px;
+}
+p { margin: 0 0 16px; color: var(--ink2); }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 700; }
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--accent-2-text); }
